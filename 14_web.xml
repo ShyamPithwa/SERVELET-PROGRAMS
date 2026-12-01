@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Section 4 - Deployment descriptor. Place at src/main/webapp/WEB-INF/web.xml
+     Note: if you also use @WebServlet on HelloServlet, remove one of the two mappings. -->
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" version="6.0">
+
+  <display-name>MyApp</display-name>
+
+  <!-- application-wide parameter (ServletContext) -->
+  <context-param>
+    <param-name>appName</param-name>
+    <param-value>Library Portal</param-value>
+  </context-param>
+
+  <servlet>
+    <servlet-name>hello</servlet-name>
+    <servlet-class>com.demo.HelloServlet</servlet-class>
+    <!-- servlet-specific parameter (ServletConfig) -->
+    <init-param>
+      <param-name>greeting</param-name>
+      <param-value>Welcome</param-value>
+    </init-param>
+    <load-on-startup>1</load-on-startup>
+  </servlet>
+
+  <servlet-mapping>
+    <servlet-name>hello</servlet-name>
+    <url-pattern>/hello</url-pattern>
+  </servlet-mapping>
+
+  <welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+  </welcome-file-list>
+
+  <error-page>
+    <error-code>404</error-code>
+    <location>/notfound.html</location>
+  </error-page>
+
+  <session-config>
+    <session-timeout>30</session-timeout>  <!-- minutes -->
+  </session-config>
+</web-app>
